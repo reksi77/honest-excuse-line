@@ -26,6 +26,11 @@ if (line.trim().length === 0) {
 if (/[\r\n]/.test(line)) {
   throw new Error("entry must be a single line");
 }
+// No control characters either: the judge should read plain prose, and a
+// stray escape sequence would only ever be a copy-paste accident.
+if (/[\u0000-\u001f\u007f]/.test(line)) {
+  throw new Error("entry contains a control character");
+}
 if (Buffer.from(line, "utf8").toString("utf8") !== line) {
   throw new Error("entry is not valid UTF-8");
 }
